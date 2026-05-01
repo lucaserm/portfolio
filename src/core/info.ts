@@ -7,7 +7,7 @@ export const info = {
 	location: "Pernambuco - Brasil",
 	socialMedias: {
 		github: "https://github.com/MarcosLima-1",
-		linkedin: "https://www.linkedin.com/in/marcos-lima-56072734b",
+		linkedin: "https://www.linkedin.com/in/markinlima",
 		whatsApp: "https://wa.me/REMOVED",
 	},
 	phone: "REMOVED",
