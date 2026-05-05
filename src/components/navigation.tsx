@@ -19,7 +19,6 @@ export default function Navigation() {
 			<div className="container mx-auto px-32">
 				<div className="flex h-16 items-center justify-between">
 					<Link
-						
 						to="/"
 						className="text-xl font-bold text-slate-100 transition-colors"
 					>
@@ -98,7 +97,7 @@ export default function Navigation() {
 					<div className="hidden items-center gap-8 md:flex">
 						{navItems.map((item) => (
 							<Link
-								
+
 								key={item.href}
 								to={item.href}
 								className={`hover:text-black-500 text-sm font-medium text-black/80 transition-colors hover:text-black`}
@@ -109,7 +108,7 @@ export default function Navigation() {
 					</div>
 
 					<button
-						
+
 						onClick={() => setIsOpen(!isOpen)}
 						className="p-2 text-black md:hidden"
 						aria-label="Toggle menu"
@@ -122,7 +121,7 @@ export default function Navigation() {
 					<div className="border-t border-black/70 py-4 md:hidden">
 						{navItems.map((item) => (
 							<Link
-								
+
 								key={item.href}
 								to={item.href}
 								className="block w-full px-4 py-2 text-left text-sm font-medium text-black/80 transition-colors hover:text-black focus:ring-2 focus:ring-black/70 focus:outline-none"

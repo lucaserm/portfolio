@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Briefcase, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Image } from "@/components/misc/image";
 
 export const Route = createFileRoute("/_portifolio/")({
 	component: RouteComponent,
@@ -48,7 +49,7 @@ function RouteComponent() {
 					</div>
 					<div className="col-span-2">
 						<div className="mx-auto mb-3 h-48 w-48 rounded-full border-4 border-white shadow-2xl">
-							<img
+							<Image
 								src="/photo.png"
 								alt="Profile Photo"
 								width={360}

@@ -41,7 +41,7 @@ const contactCards = [
 	{
 		title: "LinkedIn",
 		icon: Linkedin,
-		value: "lucas-macedo-dev",
+		value: "Lucas Macedo",
 		href: info.socialMedias.linkedin,
 		description: "Connect on LinkedIn",
 	},

@@ -7,9 +7,9 @@ export const info = {
 	location: "Campo Grande, MS - Brasil",
 	socialMedias: {
 		github: "https://github.com/lucaserm",
-		linkedin: "https://www.linkedin.com/in/lucas-macedo-dev",
+		linkedin: "https://www.linkedin.com/in/lucaserm",
 		whatsApp: "https://wa.me/REMOVED",
 	},
 	phone: "REMOVED",
-	birthDate: "2000-01-01",
+	birthDate: "2005-03-22", // yyyy-mm-dd
 };
