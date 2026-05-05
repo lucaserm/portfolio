@@ -1,6 +1,7 @@
 import { ExternalLink, Globe } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Image } from "@/components/misc/image";
 import { domain } from "@/constants/projects";
 
 type WebsiteType = {
@@ -18,7 +19,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A social media platform focused on humor and entertainment, featuring user-generated content, moderation tools, and interactive engagement.",
 		url: new URL("https://thecomedyhub.com.br"),
-		image: "/images/websites/chub.png",
+		image: "/websites/chub.png",
 		technologies: ["Java", "Spring", "PostgreSQL", "Docker"],
 		status: "Live",
 	},
@@ -27,7 +28,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A clothes e-commerce platform with a focus on sustainability and ethical fashion, offering a curated selection of eco-friendly clothing and accessories.",
 		url: new URL(`https://bewear.${domain}`),
-		image: "/images/websites/bewear.png",
+		image: "/websites/bewear.png",
 		technologies: ["NextJS", "Typescript", "Tailwind", "Drizzle"],
 		status: "Live",
 	},
@@ -36,7 +37,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A barber shop management system with appointment scheduling, customer management, and inventory tracking features.",
 		url: new URL(`https://next-barber-mu.vercel.app/`),
-		image: "/images/websites/barber-pro.png",
+		image: "/websites/barber-pro.png",
 		technologies: ["NextJS", "Typescript", "Tailwind", "Drizzle"],
 		status: "Live",
 	},
@@ -45,7 +46,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A blog for posting updates and announcements related to the ComedyHub platform. Last updated in February.",
 		url: new URL(`https://comedyblog.${domain}/blog`),
-		image: "/images/websites/chub-blog.png",
+		image: "/websites/chub-blog.png",
 		technologies: ["React", "TypeScript", "Docusaurus"],
 		status: "Live",
 	},
@@ -54,7 +55,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A personal blog for sharing articles, notes, and ideas. Last updated in February.",
 		url: new URL(`https://blog.${domain}/docs`),
-		image: "/images/websites/personal-blog.png",
+		image: "/websites/personal-blog.png",
 		technologies: ["React", "TypeScript", "Docusaurus"],
 		status: "Live",
 	},
@@ -63,7 +64,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A financial dashboard for viewing real-time price data of assets listed on Brazilian and U.S. stock markets.",
 		url: new URL(`https://finance.${domain}`),
-		image: "/images/websites/finance.png",
+		image: "/websites/finance.png",
 		technologies: ["React", "Next.js"],
 		status: "Live",
 	},
@@ -72,7 +73,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A personal portfolio landing page showcasing projects, skills, and contact information in a clean and responsive layout.",
 		url: new URL(`https://landing-page.${domain}`),
-		image: "/images/websites/landing-page.png",
+		image: "/websites/landing-page.png",
 		technologies: ["HTML", "CSS", "GitHub", "Netlify"],
 		status: "Live",
 	},
@@ -81,7 +82,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A simple and clean Pomodoro timer app to boost productivity with customizable work and break intervals.",
 		url: new URL(`https://pomodoro.${domain}`),
-		image: "/images/websites/pomodoro.png",
+		image: "/websites/pomodoro.png",
 		technologies: ["React", "TypeScript"],
 		status: "Live",
 	},
@@ -90,7 +91,7 @@ const websites: WebsiteType[] = [
 		description:
 			"An educational website created for a high school history presentation, covering key economic doctrines.",
 		url: new URL(`https://example-landing.${domain}`),
-		image: "/images/websites/landing-page-econ.png",
+		image: "/websites/landing-page-econ.png",
 		technologies: ["HTML", "CSS", "GitHub", "Netlify"],
 		status: "Live",
 	},
@@ -99,7 +100,7 @@ const websites: WebsiteType[] = [
 		description:
 			"A simple web calculator built with JavaScript for performing basic arithmetic operations.",
 		url: new URL(`https://calc.${domain}`),
-		image: "/images/websites/calc.png",
+		image: "/websites/calc.png",
 		technologies: ["HTML", "CSS", "JavaScript", "GitHub", "Netlify"],
 		status: "Live",
 	},
@@ -114,13 +115,12 @@ export default function LiveWebsites() {
 					className="group overflow-hidden bg-transparent transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
 				>
 					<div className="relative overflow-hidden">
-						<img
-							src={website.image.toString() || "/placeholder.svg"}
+						<Image
+							src={website.image.toString() as any}
 							alt={`${website.name} screenshot`}
 							width={400}
 							height={200}
 							className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-							loading="lazy"
 						/>
 						<div className="absolute top-4 right-4">
 							<Badge
