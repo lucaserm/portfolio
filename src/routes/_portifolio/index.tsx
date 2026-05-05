@@ -1,30 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { RoundedIcon } from "@/components/misc/rounded-icon";
-import { Card } from "@/components/ui/card";
-import { Landing } from "@/components/ui/landing";
-import { LearningSection } from "@/modules/portifolio/pages/about/components/learning-section";
-import { SkillsSection } from "@/modules/portifolio/pages/about/components/skills-section";
-import { areas } from "@/modules/portifolio/pages/about/constants/categories";
-import { resume } from "@/modules/portifolio/pages/about/constants/resume";
+import { Briefcase, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/_portifolio/")({
 	component: RouteComponent,
 	head: () => ({
 		meta: [
-			{
-				title: "Marcos | Sobre Mim",
-			},
+			{ title: "Lucas Macedo - Full-Stack Developer Portfolio" },
 			{
 				name: "description",
-				content: "Conheça mais sobre mim, minha experiência profissional, habilidades e áreas de atuação como Engenheiro de Software.",
-			},
-			{
-				property: "og:title",
-				content: "Marcos | Sobre Mim",
-			},
-			{
-				property: "og:description",
-				content: "Conheça mais sobre mim, minha experiência profissional, habilidades e áreas de atuação como Engenheiro de Software.",
+				content: "Portfolio of Lucas Macedo - Full-Stack Developer specializing in Java, Next.js, and modern web technologies.",
 			},
 		],
 	}),
@@ -32,35 +17,73 @@ export const Route = createFileRoute("/_portifolio/")({
 
 function RouteComponent() {
 	return (
-		<Landing.Page>
-			<Landing.Title size="lg" showDecoration>
-				Sobre Mim
-			</Landing.Title>
-			<p className="wrap-break-word w-full whitespace-pre-line font-medium text-lg text-muted-foreground">{resume}</p>
-			<Landing.Section className="space-y-6">
-				<h2 className="font-bold text-2xl max-lg:text-center">Áreas de Atuação</h2>
-				<div className="flex flex-wrap gap-4 max-lg:justify-center">
-					{areas.map(({ description, icon: Icon, name }) => {
-						return (
-							<Card.Root className="max-w-sm" key={name}>
-								<Card.Header className="gap-4">
-									<div className="flex items-center gap-2">
-										<RoundedIcon>
-											<Icon className="text-primary" />
-										</RoundedIcon>
-										<h3 className="font-bold">{name}</h3>
-									</div>
-								</Card.Header>
-								<Card.Content>
-									<Card.Description>{description}</Card.Description>
-								</Card.Content>
-							</Card.Root>
-						);
-					})}
+		<div className="flex w-full flex-col gap-12">
+			<header className="flex min-h-screen w-full items-center justify-center">
+				<div className="mx-auto grid max-w-5xl grid-cols-5 gap-3 px-4">
+					<div className="col-span-3 text-justify">
+						<div className="mb-1 flex flex-wrap gap-2">
+							<Badge variant="outline">
+								<MapPin className="h-4 w-4" /> Campo Grande, MS
+							</Badge>
+							<Badge variant="outline">
+								<Briefcase className="h-4 w-4" /> Full-Stack Developer
+							</Badge>
+						</div>
+						<h1 className="mb-6 text-5xl font-bold md:text-7xl">
+							Lucas Macedo
+						</h1>
+						<p className="mb-8 text-xl leading-relaxed md:text-2xl">
+							Full-Stack Developer
+						</p>
+						<p className="text-muted-foreground mx-auto mb-12 max-w-2xl text-lg leading-relaxed">
+							Passionate about creating beautiful, functional web applications
+							with modern technologies. Specialized in Java, Next.js, and
+							TypeScript with a focus on user experience and performance.
+						</p>
+
+						<div className="text-muted-foreground mb-8 flex items-center justify-center gap-2">
+							<MapPin className="h-4 w-4" />
+							<span>Campo Grande, MS</span>
+						</div>
+					</div>
+					<div className="col-span-2">
+						<div className="mx-auto mb-3 h-48 w-48 rounded-full border-4 border-white shadow-2xl">
+							<img
+								src="/photo.png"
+								alt="Profile Photo"
+								width={360}
+								height={360}
+								className="h-full w-full rounded-full object-cover"
+								loading="eager"
+							/>
+						</div>
+
+						<div className="flex justify-center gap-4">
+							<a
+								href="https://github.com/lucaserm"
+								className="rounded-full bg-black/80 p-2 text-white transition-colors hover:bg-black"
+								aria-label="GitHub"
+							>
+								<Github className="h-5 w-5" />
+							</a>
+							<a
+								href="https://linkedin.com/in/lucaserm"
+								className="rounded-full bg-black/80 p-2 text-white transition-colors hover:bg-black"
+								aria-label="LinkedIn"
+							>
+								<Linkedin className="h-5 w-5" />
+							</a>
+							<a
+								href="mailto:REMOVED"
+								className="rounded-full bg-black/80 p-2 text-white transition-colors hover:bg-black"
+								aria-label="Email"
+							>
+								<Mail className="h-5 w-5" />
+							</a>
+						</div>
+					</div>
 				</div>
-			</Landing.Section>
-			<SkillsSection />
-			<LearningSection />
-		</Landing.Page>
+			</header>
+		</div>
 	);
 }

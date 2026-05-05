@@ -12,64 +12,38 @@ import appCss from "../styles/global.css?url";
 export const Route = createRootRouteWithContext<RouteContext>()({
 	head: () => ({
 		meta: [
-			{
-				charSet: "utf-8",
-			},
-			{
-				name: "viewport",
-				content: "width=device-width, initial-scale=1",
-			},
-			{ title: "Marcos | Engenheiro de Software & Frontend Developer" },
+			{ charSet: "utf-8" },
+			{ name: "viewport", content: "width=device-width, initial-scale=1" },
+			{ title: "Lucas Macedo - Full-Stack Developer Portfolio" },
 			{
 				name: "description",
-				content:
-					"Portfólio profissional de Marcos, Engenheiro de Software especializado em React, TypeScript e infraestrutura DevOps. Confira meus projetos e experiências.",
+				content: "Portfolio of Lucas Macedo - Full-Stack Developer specializing in Java, Next.js, and modern web technologies.",
 			},
 			{
 				name: "keywords",
-				content: "Engenharia de Software, Frontend Developer, React, TypeScript, DevOps, Portfolio, Desenvolvedor Web",
+				content: "developer, portfolio, react, nextjs, typescript, full-stack",
 			},
-			{
-				name: "author",
-				content: "Marcos",
-			},
-			{
-				property: "og:title",
-				content: "Marcos | Software Engineer Portfolio",
-			},
+			{ name: "author", content: "Lucas Macedo" },
+			{ property: "og:type", content: "website" },
+			{ property: "og:locale", content: "en_US" },
+			{ property: "og:title", content: "Lucas Macedo - Full-Stack Developer Portfolio" },
 			{
 				property: "og:description",
-				content:
-					"Desenvolvedor Frontend com experiência em React e gestão de infraestrutura. Veja como posso ajudar no seu próximo projeto.",
+				content: "Portfolio showcasing projects and expertise in modern web development.",
 			},
-			{
-				property: "og:type",
-				content: "website",
-			},
-			{
-				property: "og:image",
-				content: "/images/og.webp",
-			},
-			{
-				name: "twitter:card",
-				content: "summary_large_image",
-			},
-			{
-				name: "twitter:title",
-				content: "Marcos | Software Engineer Portfolio",
-			},
+			{ property: "og:site_name", content: "Lucas Macedo Portfolio" },
+			{ name: "twitter:card", content: "summary_large_image" },
+			{ name: "twitter:title", content: "Lucas Macedo - Full-Stack Developer Portfolio" },
 			{
 				name: "twitter:description",
-				content: "Explore o portfólio de Marcos, focado em tecnologias modernas como React e ecossistema TanStack.",
+				content: "Portfolio showcasing projects and expertise in modern web development.",
 			},
-			{
-				name: "robots",
-				content: "index, follow",
-			},
+			{ name: "twitter:creator", content: "@meninodeinfo" },
+			{ name: "robots", content: "index, follow" },
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
-			{ rel: "icon", href: "/images/icon.svg" },
+			{ rel: "icon", href: "/favicon.ico" },
 		],
 	}),
 	component: RootComponent,
