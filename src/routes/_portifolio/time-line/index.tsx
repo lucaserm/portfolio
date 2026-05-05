@@ -8,18 +8,18 @@ export const Route = createFileRoute("/_portifolio/time-line/")({
 	component: RouteComponent,
 	head: () => ({
 		meta: [
-			{ title: "Marcos | Linha do tempo" },
+			{ title: "Lucas | Timeline" },
 			{
 				name: "description",
-				content: "Explore os marcos significativos da minha jornada, desde a educação até as conquistas profissionais.",
+				content: "Explore the significant milestones of my journey, from education to professional achievements.",
 			},
 			{
 				property: "og:title",
-				content: "Marcos | Linha do tempo",
+				content: "Lucas | Timeline",
 			},
 			{
 				property: "og:description",
-				content: "Explore os marcos significativos da minha jornada, desde a educação até as conquistas profissionais.",
+				content: "Explore the significant milestones of my journey, from education to professional achievements.",
 			},
 		],
 	}),
@@ -30,11 +30,10 @@ function RouteComponent() {
 		<Landing.Page className="space-y-16">
 			<div>
 				<Landing.Title size="lg" showDecoration>
-					Linha do tempo
+					Timeline
 				</Landing.Title>
 				<Landing.Description>
-					Explore os marcos significativos da minha jornada, desde a educação até as conquistas profissionais, e veja como cada experiência
-					moldou minha trajetória.
+					Explore the significant milestones of my journey, from education to professional achievements, and see how each experience has shaped my career.
 				</Landing.Description>
 			</div>
 
@@ -55,7 +54,7 @@ function RouteComponent() {
 					<div className="absolute left-8 h-8 w-0.5 bg-linear-to-b from-border to-transparent max-lg:hidden" />
 					<div className="flex items-center gap-2 text-muted-foreground text-sm lg:ml-8">
 						<div className="size-2 rounded-full bg-muted-foreground/50" />
-						<span>Início da jornada</span>
+						<span>Journey starts here</span>
 					</div>
 				</div>
 			</Landing.Section>

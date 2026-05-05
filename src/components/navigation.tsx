@@ -8,7 +8,7 @@ const navItems = [
 	{ href: "/websites", label: "Websites" },
 	{ href: "/repositories", label: "Repositories" },
 	{ href: "/projects", label: "Projects" },
-	// { href: '#contact', label: 'Contact' },
+	{ href: "/contact", label: "Contact" },
 ];
 
 export default function Navigation() {
