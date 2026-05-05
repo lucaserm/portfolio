@@ -5,8 +5,12 @@
     font-optical-sizing: auto;
   }
 
+  html {
+    @apply overflow-x-hidden;
+  }
+
   body {
-    @apply bg-background text-foreground relative;
+    @apply bg-background text-foreground relative overflow-x-hidden;
   }
 
   ::-webkit-scrollbar {
