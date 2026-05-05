@@ -18,7 +18,7 @@ function RouteComponent() {
 	return (
 		<section className="min-h-screen py-16">
 			<div className="container mx-auto max-w-5xl px-12">
-				<h2 className="mb-12 text-4xl font-bold">Live Websites</h2>
+				<h2 className="mb-12 font-bold text-4xl">Live Websites</h2>
 				<LiveWebsites />
 			</div>
 		</section>

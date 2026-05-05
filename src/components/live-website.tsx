@@ -1,7 +1,7 @@
 import { ExternalLink, Globe } from "lucide-react";
+import { Image } from "@/components/misc/image";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Image } from "@/components/misc/image";
 import { domain } from "@/constants/projects";
 
 type WebsiteType = {
@@ -34,8 +34,7 @@ const websites: WebsiteType[] = [
 	},
 	{
 		name: "BarberPro",
-		description:
-			"A barber shop management system with appointment scheduling, customer management, and inventory tracking features.",
+		description: "A barber shop management system with appointment scheduling, customer management, and inventory tracking features.",
 		url: new URL(`https://next-barber-mu.vercel.app/`),
 		image: "/websites/barber-pro.png",
 		technologies: ["NextJS", "Typescript", "Tailwind", "Drizzle"],
@@ -43,8 +42,7 @@ const websites: WebsiteType[] = [
 	},
 	{
 		name: "ComedyHub News Blog",
-		description:
-			"A blog for posting updates and announcements related to the ComedyHub platform. Last updated in February.",
+		description: "A blog for posting updates and announcements related to the ComedyHub platform. Last updated in February.",
 		url: new URL(`https://comedyblog.${domain}/blog`),
 		image: "/websites/chub-blog.png",
 		technologies: ["React", "TypeScript", "Docusaurus"],
@@ -52,8 +50,7 @@ const websites: WebsiteType[] = [
 	},
 	{
 		name: "Personal Tech Blog",
-		description:
-			"A personal blog for sharing articles, notes, and ideas. Last updated in February.",
+		description: "A personal blog for sharing articles, notes, and ideas. Last updated in February.",
 		url: new URL(`https://blog.${domain}/docs`),
 		image: "/websites/personal-blog.png",
 		technologies: ["React", "TypeScript", "Docusaurus"],
@@ -61,8 +58,7 @@ const websites: WebsiteType[] = [
 	},
 	{
 		name: "Market Data Dashboard",
-		description:
-			"A financial dashboard for viewing real-time price data of assets listed on Brazilian and U.S. stock markets.",
+		description: "A financial dashboard for viewing real-time price data of assets listed on Brazilian and U.S. stock markets.",
 		url: new URL(`https://finance.${domain}`),
 		image: "/websites/finance.png",
 		technologies: ["React", "Next.js"],
@@ -70,8 +66,7 @@ const websites: WebsiteType[] = [
 	},
 	{
 		name: "Portfolio Landing Page",
-		description:
-			"A personal portfolio landing page showcasing projects, skills, and contact information in a clean and responsive layout.",
+		description: "A personal portfolio landing page showcasing projects, skills, and contact information in a clean and responsive layout.",
 		url: new URL(`https://landing-page.${domain}`),
 		image: "/websites/landing-page.png",
 		technologies: ["HTML", "CSS", "GitHub", "Netlify"],
@@ -79,8 +74,7 @@ const websites: WebsiteType[] = [
 	},
 	{
 		name: "Pomodoro Timer",
-		description:
-			"A simple and clean Pomodoro timer app to boost productivity with customizable work and break intervals.",
+		description: "A simple and clean Pomodoro timer app to boost productivity with customizable work and break intervals.",
 		url: new URL(`https://pomodoro.${domain}`),
 		image: "/websites/pomodoro.png",
 		technologies: ["React", "TypeScript"],
@@ -88,8 +82,7 @@ const websites: WebsiteType[] = [
 	},
 	{
 		name: "Economic Doctrines Project",
-		description:
-			"An educational website created for a high school history presentation, covering key economic doctrines.",
+		description: "An educational website created for a high school history presentation, covering key economic doctrines.",
 		url: new URL(`https://example-landing.${domain}`),
 		image: "/websites/landing-page-econ.png",
 		technologies: ["HTML", "CSS", "GitHub", "Netlify"],
@@ -97,8 +90,7 @@ const websites: WebsiteType[] = [
 	},
 	{
 		name: "Basic Calculator",
-		description:
-			"A simple web calculator built with JavaScript for performing basic arithmetic operations.",
+		description: "A simple web calculator built with JavaScript for performing basic arithmetic operations.",
 		url: new URL(`https://calc.${domain}`),
 		image: "/websites/calc.png",
 		technologies: ["HTML", "CSS", "JavaScript", "GitHub", "Netlify"],
@@ -116,16 +108,14 @@ export default function LiveWebsites() {
 				>
 					<div className="relative overflow-hidden">
 						<Image
-							src={website.image.toString() as any}
+							src={typeof website.image === "string" ? website.image : website.image.toString()}
 							alt={`${website.name} screenshot`}
 							width={400}
 							height={200}
 							className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
 						/>
 						<div className="absolute top-4 right-4">
-							<Badge
-								className={`${website.status === "Live" ? "bg-green-500" : "bg-red-500"} text-secondary`}
-							>
+							<Badge className={`${website.status === "Live" ? "bg-green-500" : "bg-red-500"} text-secondary`}>
 								<Globe className="mr-1 h-3 w-3" />
 								{website.status}
 							</Badge>
@@ -133,22 +123,14 @@ export default function LiveWebsites() {
 					</div>
 
 					<Card.Header>
-						<Card.Title className="text-xl font-semibold">
-							{website.name}
-						</Card.Title>
-						<Card.Description className="text-muted-foreground h-16">
-							{website.description}
-						</Card.Description>
+						<Card.Title className="font-semibold text-xl">{website.name}</Card.Title>
+						<Card.Description className="h-16 text-muted-foreground">{website.description}</Card.Description>
 					</Card.Header>
 
 					<Card.Content>
 						<div className="mb-4 flex flex-wrap gap-2">
 							{website.technologies.map((tech) => (
-								<Badge
-									key={tech}
-									variant="outline"
-									className="text-muted-foreground text-xs"
-								>
+								<Badge key={tech} variant="outline" className="text-muted-foreground text-xs">
 									{tech}
 								</Badge>
 							))}
@@ -158,7 +140,7 @@ export default function LiveWebsites() {
 							href={website.url.toString()}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-xs transition hover:bg-primary/90"
+							className="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm shadow-xs transition hover:bg-primary/90"
 						>
 							<ExternalLink className="mr-2 h-4 w-4" />
 							Visit Website

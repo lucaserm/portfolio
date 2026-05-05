@@ -1,38 +1,34 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { useId } from "react";
 import { Link } from "@tanstack/react-router";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
+	const contactId = useId();
+
 	return (
-		<footer id="contact" className="bg-white py-16 text-black">
+		<footer id={contactId} className="bg-white py-16 text-black">
 			<div className="container mx-auto px-4">
 				<div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3">
 					<div>
-						<h3 className="mb-4 text-2xl font-bold">Let&apos;s Connect</h3>
+						<h3 className="mb-4 font-bold text-2xl">Let&apos;s Connect</h3>
 						<p className="mb-6">
-							I&apos;m always interested in new opportunities and
-							collaborations. Feel free to reach out if you&apos;d like to work
+							I&apos;m always interested in new opportunities and collaborations. Feel free to reach out if you&apos;d like to work
 							together!
 						</p>
 					</div>
 
 					<div>
-						<h4 className="mb-4 text-lg font-semibold">Contact Info</h4>
+						<h4 className="mb-4 font-semibold text-lg">Contact Info</h4>
 						<div className="space-y-3">
 							<div className="flex items-center gap-3">
 								<Mail className="h-4 w-4" />
-								<a
-									href="mailto:your.email@example.com"
-									className="hover:text-muted-foreground transition-colors"
-								>
+								<a href="mailto:your.email@example.com" className="transition-colors hover:text-muted-foreground">
 									REMOVED
 								</a>
 							</div>
 							<div className="flex items-center gap-3">
 								<Phone className="h-4 w-4" />
-								<a
-									href="tel:REMOVED"
-									className="hover:text-muted-foreground transition-colors"
-								>
+								<a href="tel:REMOVED" className="transition-colors hover:text-muted-foreground">
 									REMOVED
 								</a>
 							</div>
@@ -44,31 +40,22 @@ export default function Footer() {
 					</div>
 
 					<div>
-						<h4 className="mb-4 text-lg font-semibold">Quick Links</h4>
+						<h4 className="mb-4 font-semibold text-lg">Quick Links</h4>
 						<div className="space-y-2">
-							<Link
-								to="/repositories"
-								className="hover:text-muted-foreground block transition-colors"
-							>
+							<Link to="/repositories" className="block transition-colors hover:text-muted-foreground">
 								GitHub Repositories
 							</Link>
-							<Link
-								to="/websites"
-								className="hover:text-muted-foreground block transition-colors"
-							>
+							<Link to="/websites" className="block transition-colors hover:text-muted-foreground">
 								Live Websites
 							</Link>
-							<Link
-								to="/projects"
-								className="hover:text-muted-foreground block transition-colors"
-							>
+							<Link to="/projects" className="block transition-colors hover:text-muted-foreground">
 								Other Projects
 							</Link>
 							<a
 								href="lucas-resume-2026.pdf"
 								target="_blank"
 								download={true}
-								className="hover:text-muted-foreground block transition-colors"
+								className="block transition-colors hover:text-muted-foreground"
 								rel="noopener"
 							>
 								Download Resume
@@ -77,10 +64,8 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<div className="border-t border-black pt-8 text-center">
-					<p>
-						&copy; {new Date().getFullYear()} Lucas Macedo. All rights reserved.
-					</p>
+				<div className="border-black border-t pt-8 text-center">
+					<p>&copy; {new Date().getFullYear()} Lucas Macedo. All rights reserved.</p>
 				</div>
 			</div>
 		</footer>

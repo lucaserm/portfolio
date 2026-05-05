@@ -1,8 +1,8 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { useEffect } from "react";
 import Footer from "@/components/footer";
 import Navigation from "@/components/navigation";
 import { useMutationTrackPortfolioVisit } from "@/modules/portifolio/analytics/api/track-portfolio-visit";
-import { useEffect } from "react";
 
 export const Route = createFileRoute("/_portifolio")({
 	component: RouteComponent,

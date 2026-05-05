@@ -1,5 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { DEFAULT_GC_TIME, DEFAULT_STALE_TIME, RETRY_DELAY } from "@/core/cache";
+// biome-ignore lint/suspicious/noImportCycles: cache needs handlers, handlers needs client
 import { mutationCache, queryCache } from "@/lib/tanstack-query/cache";
 import { queryRetryHandler } from "./retry";
 

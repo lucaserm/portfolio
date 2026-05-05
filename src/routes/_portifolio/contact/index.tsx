@@ -1,5 +1,5 @@
-import { Mail, Github, Linkedin, Phone } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { info } from "@/core/info";
 
@@ -52,10 +52,8 @@ function RouteComponent() {
 		<section className="min-h-screen py-16">
 			<div className="container mx-auto px-4" style={{ maxWidth: "80%" }}>
 				<div className="mb-12 text-center">
-					<h2 className="mb-4 text-4xl font-bold">Get in Touch</h2>
-					<p className="text-lg text-muted-foreground">
-						Feel free to reach out through any of these channels
-					</p>
+					<h2 className="mb-4 font-bold text-4xl">Get in Touch</h2>
+					<p className="text-lg text-muted-foreground">Feel free to reach out through any of these channels</p>
 				</div>
 
 				<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -74,15 +72,9 @@ function RouteComponent() {
 										<div className="mb-4 rounded-lg bg-primary/10 p-4 transition-colors group-hover:bg-primary/20">
 											<IconComponent className="h-8 w-8 text-primary" />
 										</div>
-										<Card.Title className="mb-2 text-xl font-semibold">
-											{contact.title}
-										</Card.Title>
-										<p className="mb-3 text-sm text-muted-foreground">
-											{contact.description}
-										</p>
-										<p className="break-all text-sm font-medium">
-											{contact.value}
-										</p>
+										<Card.Title className="mb-2 font-semibold text-xl">{contact.title}</Card.Title>
+										<p className="mb-3 text-muted-foreground text-sm">{contact.description}</p>
+										<p className="break-all font-medium text-sm">{contact.value}</p>
 									</Card.Content>
 								</Card.Root>
 							</a>

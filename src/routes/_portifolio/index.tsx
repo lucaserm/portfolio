@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Briefcase, Github, Linkedin, Mail, MapPin } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Image } from "@/components/misc/image";
+import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/_portifolio/")({
 	component: RouteComponent,
@@ -30,19 +30,14 @@ function RouteComponent() {
 								<Briefcase className="h-4 w-4" /> Full-Stack Developer
 							</Badge>
 						</div>
-						<h1 className="mb-6 text-5xl font-bold md:text-7xl">
-							Lucas Macedo
-						</h1>
-						<p className="mb-8 text-xl leading-relaxed md:text-2xl">
-							Full-Stack Developer
-						</p>
-						<p className="text-muted-foreground mx-auto mb-12 max-w-2xl text-lg leading-relaxed">
-							Passionate about creating beautiful, functional web applications
-							with modern technologies. Specialized in Java, Next.js, and
+						<h1 className="mb-6 font-bold text-5xl md:text-7xl">Lucas Macedo</h1>
+						<p className="mb-8 text-xl leading-relaxed md:text-2xl">Full-Stack Developer</p>
+						<p className="mx-auto mb-12 max-w-2xl text-lg text-muted-foreground leading-relaxed">
+							Passionate about creating beautiful, functional web applications with modern technologies. Specialized in Java, Next.js, and
 							TypeScript with a focus on user experience and performance.
 						</p>
 
-						<div className="text-muted-foreground mb-8 flex items-center justify-center gap-2">
+						<div className="mb-8 flex items-center justify-center gap-2 text-muted-foreground">
 							<MapPin className="h-4 w-4" />
 							<span>Campo Grande, MS</span>
 						</div>

@@ -1,6 +1,6 @@
 {
-  "target": "react",
-  "autoCodeSplitting": true,
-  "quoteStyle": "double",
-  "generatedRouteTree": "./src/types/routeTree.generated.ts"
+	"target": "react",
+	"autoCodeSplitting": true,
+	"quoteStyle": "double",
+	"generatedRouteTree": "./src/types/routeTree.generated.ts"
 }

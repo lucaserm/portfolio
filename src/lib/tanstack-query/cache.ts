@@ -1,4 +1,5 @@
 import { type Mutation, MutationCache, type Query, QueryCache } from "@tanstack/react-query";
+// biome-ignore lint/suspicious/noImportCycles: handlers needs queryClient, but queryClient uses cache
 import { globalErrorHandler, globalSuccessHandler } from "@/lib/tanstack-query/handlers";
 
 export const mutationCache = new MutationCache({
