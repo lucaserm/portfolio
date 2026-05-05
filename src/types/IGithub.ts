@@ -44,4 +44,4 @@ export interface GitHubSearchResponse {
   items: GitHubRepository[];
 }
 
-export default GitHubRepository;
+export type { GitHubRepository as default };
