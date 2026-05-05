@@ -1,95 +1,95 @@
+import { Mail, Github, Linkedin, Phone } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Landing } from "@/components/ui/landing";
-import { contacts, socialMedias } from "@/core/contacts";
-import { ContactForm } from "@/modules/portifolio/pages/contact/components/contact-form";
-import { copyToClipboard } from "@/utils/copy-to-clipboard";
+import { info } from "@/core/info";
 
 export const Route = createFileRoute("/_portifolio/contact/")({
 	component: RouteComponent,
 	head: () => ({
 		meta: [
-			{ title: "Marcos | Contatos" },
+			{ title: "Lucas | Contact" },
 			{
 				name: "description",
-				content:
-					"Entre em contato comigo através do formulário ou pelas minhas redes sociais. Estou sempre aberto a novas conexões e oportunidades!",
-			},
-			{
-				property: "og:title",
-				content: "Marcos | Contatos",
-			},
-			{
-				property: "og:description",
-				content:
-					"Entre em contato comigo através do formulário ou pelas minhas redes sociais. Estou sempre aberto a novas conexões e oportunidades!",
+				content: "Get in touch with me through email, phone, GitHub, or LinkedIn.",
 			},
 		],
 	}),
 });
 
+const contactCards = [
+	{
+		title: "Email",
+		icon: Mail,
+		value: info.email,
+		href: `mailto:${info.email}`,
+		description: "Send me an email",
+	},
+	{
+		title: "Phone",
+		icon: Phone,
+		value: info.phone,
+		href: `tel:${info.phone.replace(/[^\d+]/g, "")}`,
+		description: "Call or message me",
+	},
+	{
+		title: "GitHub",
+		icon: Github,
+		value: "lucaserm",
+		href: info.socialMedias.github,
+		description: "Check my projects",
+	},
+	{
+		title: "LinkedIn",
+		icon: Linkedin,
+		value: "lucas-macedo-dev",
+		href: info.socialMedias.linkedin,
+		description: "Connect on LinkedIn",
+	},
+];
+
 function RouteComponent() {
 	return (
-		<Landing.Page>
-			<div>
-				<Landing.Title showDecoration size="lg">
-					Contatos
-				</Landing.Title>
-				<Landing.Description>
-					Fique à vontade para entrar em contato comigo através do formulário ou pelas minhas redes sociais. Estou sempre aberto a novas
-					conexões e oportunidades de colaboração!
-				</Landing.Description>
+		<section className="min-h-screen py-16">
+			<div className="container mx-auto px-4" style={{ maxWidth: "80%" }}>
+				<div className="mb-12 text-center">
+					<h2 className="mb-4 text-4xl font-bold">Get in Touch</h2>
+					<p className="text-lg text-muted-foreground">
+						Feel free to reach out through any of these channels
+					</p>
+				</div>
+
+				<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+					{contactCards.map((contact) => {
+						const IconComponent = contact.icon;
+						return (
+							<a
+								key={contact.title}
+								href={contact.href}
+								target={contact.href.startsWith("mailto:") || contact.href.startsWith("tel:") ? undefined : "_blank"}
+								rel={contact.href.startsWith("mailto:") || contact.href.startsWith("tel:") ? undefined : "noopener noreferrer"}
+								className="group transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+							>
+								<Card.Root className="h-full">
+									<Card.Content className="flex h-full flex-col items-center justify-center py-12 text-center">
+										<div className="mb-4 rounded-lg bg-primary/10 p-4 transition-colors group-hover:bg-primary/20">
+											<IconComponent className="h-8 w-8 text-primary" />
+										</div>
+										<Card.Title className="mb-2 text-xl font-semibold">
+											{contact.title}
+										</Card.Title>
+										<p className="mb-3 text-sm text-muted-foreground">
+											{contact.description}
+										</p>
+										<p className="break-all text-sm font-medium">
+											{contact.value}
+										</p>
+									</Card.Content>
+								</Card.Root>
+							</a>
+						);
+					})}
+				</div>
 			</div>
-			<div className="flex w-full gap-8 max-xl:flex-col-reverse">
-				<Card.Root className="flex-2 border-0">
-					<Card.Content className="space-y-8">
-						<h2 className="font-bold text-2xl">Entre em contato</h2>
-						<ContactForm />
-					</Card.Content>
-				</Card.Root>
-				<Card.Root>
-					<Card.Content className="space-y-8">
-						<div className="space-y-4">
-							<h2 className="font-bold text-2xl">Contatos</h2>
-							<div className="space-y-4">
-								{contacts.map(({ icon: Icon, label, value }) => {
-									return (
-										<button
-											type="button"
-											onClick={() => copyToClipboard({ value: value, message: `${label} Copiado(a)!` })}
-											className="flex cursor-pointer items-center gap-2 text-left"
-											key={value}
-										>
-											<div className="rounded-md border p-4">
-												<Icon className="text-primary" />
-											</div>
-											<div>
-												<p className="font-bold text-muted-foreground">{label}</p>
-												<p className="text-sm">{value}</p>
-											</div>
-										</button>
-									);
-								})}
-							</div>
-						</div>
-						<div className="space-y-4">
-							<h2 className="font-bold text-2xl">Redes sociais</h2>
-							<div className="flex flex-wrap gap-4">
-								{socialMedias.map(({ icon: Icon, label, href }) => {
-									return (
-										<a href={href} title={label} key={href} target="_blank" rel="noreferrer">
-											<Badge className="bg-none capitalize transition-colors hover:bg-accent">
-												<Icon className="size-4 fill-primary" /> {label}
-											</Badge>
-										</a>
-									);
-								})}
-							</div>
-						</div>
-					</Card.Content>
-				</Card.Root>
-			</div>
-		</Landing.Page>
+		</section>
 	);
 }
