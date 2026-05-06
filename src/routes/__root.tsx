@@ -32,6 +32,7 @@ export const Route = createRootRouteWithContext<RouteContext>()({
 				content: "Portfolio showcasing projects and expertise in modern web development.",
 			},
 			{ property: "og:site_name", content: "Lucas Macedo Portfolio" },
+			{ property: "og:image", content: "/og.png" },
 			{ name: "twitter:card", content: "summary_large_image" },
 			{ name: "twitter:title", content: "Lucas Macedo - Full-Stack Developer Portfolio" },
 			{
@@ -43,7 +44,7 @@ export const Route = createRootRouteWithContext<RouteContext>()({
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
-			{ rel: "icon", href: "/favicon.ico" },
+			{ rel: "icon", href: "/favicon.png" },
 		],
 	}),
 	component: RootComponent,
