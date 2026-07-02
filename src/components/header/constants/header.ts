@@ -1,4 +1,4 @@
-import { ClockIcon, Code2Icon, type LucideIcon, MailIcon, User2Icon } from "lucide-react";
+import { Code2Icon, type LucideIcon, MailIcon, User2Icon } from "lucide-react";
 import type { FileRouteTypes } from "@/types/routeTree.generated";
 
 export interface HeaderLinksProps {
@@ -17,11 +17,6 @@ export const headerLinks: HeaderLinksProps[] = [
 		href: "/projects",
 		label: "Projetos",
 		icon: Code2Icon,
-	},
-	{
-		href: "/time-line",
-		label: "Linha do tempo",
-		icon: ClockIcon,
 	},
 	{
 		href: "/contact",
