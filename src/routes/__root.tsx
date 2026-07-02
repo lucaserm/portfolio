@@ -70,7 +70,7 @@ function RootComponent() {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 	return (
-		<html lang="en-us">
+		<html lang="en-US">
 			<head>
 				<HeadContent />
 			</head>
