@@ -17,7 +17,7 @@ export const Route = createRootRouteWithContext<RouteContext>()({
 			{ title: "Lucas Macedo - Full-Stack Developer Portfolio" },
 			{
 				name: "description",
-				content: "Portfolio of Lucas Macedo - Full-Stack Developer specializing in Java, Next.js, and modern web technologies.",
+				content: "Portfolio of Lucas Macedo - Full-Stack Developer specializing in Java, Go, Next.js, and modern web technologies.",
 			},
 			{
 				name: "keywords",
@@ -70,7 +70,7 @@ function RootComponent() {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 	return (
-		<html lang="pt">
+		<html lang="en-us">
 			<head>
 				<HeadContent />
 			</head>

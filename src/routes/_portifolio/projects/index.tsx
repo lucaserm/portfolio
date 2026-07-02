@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, Smartphone } from "lucide-react";
+import LiveWebsites from "@/components/live-website";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
 const projects = [
 	{
-		id: 1,
 		title: "ComedyHub App",
 		description: "A social media application built with React Native. Features include account management, posts, comments and chat.",
 		link: "https://play.google.com/store/apps/details?id=br.com.thecomedyhub&hl=pt_BR",
@@ -19,10 +19,10 @@ export const Route = createFileRoute("/_portifolio/projects/")({
 	component: RouteComponent,
 	head: () => ({
 		meta: [
-			{ title: "Lucas | Other Projects" },
+			{ title: "Lucas | Projects" },
 			{
 				name: "description",
-				content: "Explore my other projects and mobile applications.",
+				content: "Explore my live websites, web projects, and mobile applications.",
 			},
 		],
 	}),
@@ -31,15 +31,20 @@ export const Route = createFileRoute("/_portifolio/projects/")({
 function RouteComponent() {
 	return (
 		<section className="min-h-screen py-16">
-			<div className="container mx-auto max-w-4xl px-12">
-				<h2 className="mb-12 font-bold text-4xl">Other Projects</h2>
+			<div className="container mx-auto max-w-5xl px-12">
+				<h2 className="mb-12 font-bold text-4xl">Projects</h2>
+
+				<h3 className="mb-6 font-semibold text-2xl">Live Websites</h3>
+				<LiveWebsites />
+
+				<h3 className="mt-16 mb-6 font-semibold text-2xl">Other Projects</h3>
 				<div className="grid gap-6 md:grid-cols-2">
 					{projects.map((project) => {
 						const IconComponent = project.icon;
 						return (
-							<Card.Root key={project.id} className="group transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+							<Card.Root key={project.title} className="group h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
 								<Card.Header className="w-full px-6">
-									<div className="gap- flex items-start">
+									<div className="flex items-start">
 										<div className="mr-2 hidden rounded-lg bg-blue-100 p-3 transition-colors group-hover:bg-blue-200 md:flex dark:bg-blue-900/30 dark:group-hover:bg-blue-900/50">
 											<IconComponent className="h-6 w-6 text-blue-600 dark:text-blue-400" />
 										</div>
@@ -55,7 +60,7 @@ function RouteComponent() {
 									</div>
 								</Card.Header>
 
-								<Card.Content>
+								<Card.Content className="mt-auto">
 									<div className="mb-4 flex flex-wrap gap-2">
 										{project.technologies.map((tech) => (
 											<Badge key={tech} variant="outline" className="text-xs">

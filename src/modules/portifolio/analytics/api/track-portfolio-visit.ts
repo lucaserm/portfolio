@@ -58,6 +58,7 @@ export function useMutationTrackPortfolioVisit() {
 			method: ["POST"],
 			title: "Track portfolio visit",
 			desc: "Sends a notification to Discord whenever someone visits the portfolio.",
+			silent: true,
 		},
 	});
 }

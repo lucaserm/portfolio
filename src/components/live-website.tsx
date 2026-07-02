@@ -1,4 +1,5 @@
-import { ExternalLink, Globe } from "lucide-react";
+import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 import { Image } from "@/components/misc/image";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -24,6 +25,14 @@ const websites: WebsiteType[] = [
 		status: "Live",
 	},
 	{
+		name: "ProxyIT",
+		description: "A multi-tenant API gateway for the APIs you depend on.",
+		url: new URL(`https://proxyit.${domain}`),
+		image: "/websites/proxyit.png",
+		technologies: ["Go", "Vite", "PostgreSQL", "Docker", "Redis"],
+		status: "Live",
+	},
+	{
 		name: "Bewear",
 		description:
 			"A clothes e-commerce platform with a focus on sustainability and ethical fashion, offering a curated selection of eco-friendly clothing and accessories.",
@@ -35,7 +44,7 @@ const websites: WebsiteType[] = [
 	{
 		name: "BarberPro",
 		description: "A barber shop management system with appointment scheduling, customer management, and inventory tracking features.",
-		url: new URL(`https://next-barber-mu.vercel.app/`),
+		url: new URL(`https://barber.${domain}`),
 		image: "/websites/barber-pro.png",
 		technologies: ["NextJS", "Typescript", "Tailwind", "Drizzle"],
 		status: "Live",
@@ -65,14 +74,6 @@ const websites: WebsiteType[] = [
 		status: "Live",
 	},
 	{
-		name: "Portfolio Landing Page",
-		description: "A personal portfolio landing page showcasing projects, skills, and contact information in a clean and responsive layout.",
-		url: new URL(`https://landing-page.${domain}`),
-		image: "/websites/landing-page.png",
-		technologies: ["HTML", "CSS", "GitHub", "Netlify"],
-		status: "Live",
-	},
-	{
 		name: "Pomodoro Timer",
 		description: "A simple and clean Pomodoro timer app to boost productivity with customizable work and break intervals.",
 		url: new URL(`https://pomodoro.${domain}`),
@@ -80,73 +81,74 @@ const websites: WebsiteType[] = [
 		technologies: ["React", "TypeScript"],
 		status: "Live",
 	},
-	{
-		name: "Economic Doctrines Project",
-		description: "An educational website created for a high school history presentation, covering key economic doctrines.",
-		url: new URL(`https://example-landing.${domain}`),
-		image: "/websites/landing-page-econ.png",
-		technologies: ["HTML", "CSS", "GitHub", "Netlify"],
-		status: "Live",
-	},
-	{
-		name: "Basic Calculator",
-		description: "A simple web calculator built with JavaScript for performing basic arithmetic operations.",
-		url: new URL(`https://calc.${domain}`),
-		image: "/websites/calc.png",
-		technologies: ["HTML", "CSS", "JavaScript", "GitHub", "Netlify"],
-		status: "Live",
-	},
 ];
 
 export default function LiveWebsites() {
 	return (
 		<div className="grid grid-cols-1 gap-8 lg:grid-cols-2 xl:grid-cols-3">
-			{websites.map((website) => (
-				<Card.Root
+			{websites.map((website, index) => (
+				<motion.div
 					key={website.name}
-					className="group overflow-hidden bg-transparent transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+					initial={{ y: 24, opacity: 0 }}
+					whileInView={{ y: 0, opacity: 1 }}
+					viewport={{ once: true, margin: "-40px" }}
+					transition={{ duration: 0.4, ease: "easeOut", delay: (index % 3) * 0.08 }}
+					className="h-full"
 				>
-					<div className="relative overflow-hidden">
-						<Image
-							src={typeof website.image === "string" ? website.image : website.image.toString()}
-							alt={`${website.name} screenshot`}
-							width={400}
-							height={200}
-							className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-						/>
-						<div className="absolute top-4 right-4">
-							<Badge className={`${website.status === "Live" ? "bg-green-500" : "bg-red-500"} text-secondary`}>
-								<Globe className="mr-1 h-3 w-3" />
-								{website.status}
-							</Badge>
-						</div>
-					</div>
-
-					<Card.Header>
-						<Card.Title className="font-semibold text-xl">{website.name}</Card.Title>
-						<Card.Description className="h-16 text-muted-foreground">{website.description}</Card.Description>
-					</Card.Header>
-
-					<Card.Content>
-						<div className="mb-4 flex flex-wrap gap-2">
-							{website.technologies.map((tech) => (
-								<Badge key={tech} variant="outline" className="text-muted-foreground text-xs">
-									{tech}
-								</Badge>
-							))}
-						</div>
-
+					<Card.Root className="group h-full overflow-hidden bg-transparent transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
 						<a
 							href={website.url.toString()}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm shadow-xs transition hover:bg-primary/90"
+							tabIndex={-1}
+							className="relative block overflow-hidden"
 						>
-							<ExternalLink className="mr-2 h-4 w-4" />
-							Visit Website
+							<Image
+								src={typeof website.image === "string" ? website.image : website.image.toString()}
+								alt={`${website.name} screenshot`}
+								width={400}
+								height={200}
+								className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+							/>
+							<div className="absolute top-4 right-4">
+								<Badge className={`${website.status === "Live" ? "bg-green-500" : "bg-red-500"} text-secondary`}>
+									<span className="relative mr-1.5 flex h-2 w-2">
+										{website.status === "Live" && (
+											<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/80" />
+										)}
+										<span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+									</span>
+									{website.status}
+								</Badge>
+							</div>
 						</a>
-					</Card.Content>
-				</Card.Root>
+
+						<Card.Header>
+							<Card.Title className="font-semibold text-xl transition-colors group-hover:text-primary">{website.name}</Card.Title>
+							<Card.Description className="line-clamp-3 text-muted-foreground">{website.description}</Card.Description>
+						</Card.Header>
+
+						<Card.Content className="mt-auto">
+							<div className="mb-4 flex flex-wrap gap-2">
+								{website.technologies.map((tech) => (
+									<Badge key={tech} variant="outline" className="text-muted-foreground text-xs">
+										{tech}
+									</Badge>
+								))}
+							</div>
+
+							<a
+								href={website.url.toString()}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm shadow-xs transition hover:bg-primary/90"
+							>
+								<ExternalLink className="mr-2 h-4 w-4" />
+								Visit Website
+							</a>
+						</Card.Content>
+					</Card.Root>
+				</motion.div>
 			))}
 		</div>
 	);

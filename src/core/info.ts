@@ -4,12 +4,12 @@ export const info = {
 	fullName: "Lucas Macedo",
 	role: "Full Stack Developer",
 	email: "REMOVED",
-	location: "Campo Grande, MS - Brasil",
+	location: "London - UK",
 	socialMedias: {
 		github: "https://github.com/lucaserm",
 		linkedin: "https://www.linkedin.com/in/lucaserm",
 		whatsApp: "https://wa.me/REMOVED",
 	},
-	phone: "REMOVED",
+	phone: "+44 0748 0039759",
 	birthDate: "2005-03-22", // yyyy-mm-dd
 };

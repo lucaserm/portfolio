@@ -1,4 +1,6 @@
 import type { Mutation, Query } from "@tanstack/react-query";
+// biome-ignore lint/suspicious/noImportCycles: cycle is safe — queryClient is only accessed at call time, after module init
+import { queryClient } from "@/lib/tanstack-query/client";
 import { handleToastError, handleToastSuccess } from "./utils";
 
 export const globalErrorHandler = (error: Error, item: Query | Mutation) => {
@@ -23,10 +25,6 @@ export const globalSuccessHandler = (item: Query | Mutation) => {
 	const meta = item.meta;
 
 	handleToastSuccess(meta);
-
-	// Lazy load queryClient to avoid circular dependency
-	// biome-ignore lint/suspicious/noImportCycles: cannot import queryClient at top level due to circular dependency
-	const { queryClient } = require("@/lib/tanstack-query/client") as typeof import("@/lib/tanstack-query/client");
 
 	if (meta?.refetchQueries && meta.refetchQueries.length > 0) {
 		meta.refetchQueries.forEach((element) => {
