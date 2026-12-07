@@ -3,7 +3,6 @@ export const info = {
 	alsoKnownAs: ["Lucas Macedo"],
 	fullName: "Lucas Macedo",
 	role: "Full Stack Developer",
-	email: "REMOVED",
 	location: "London - UK",
 	socialMedias: {
 		github: "https://github.com/lucaserm",

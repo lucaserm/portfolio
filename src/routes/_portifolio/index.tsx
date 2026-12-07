@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Briefcase, Github, GraduationCap, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Briefcase, Github, GraduationCap, Linkedin, MapPin } from "lucide-react";
 import { Image } from "@/components/misc/image";
 import { Badge } from "@/components/ui/badge";
 import { comedyHubMetricsQueryOptions } from "@/lib/comedyhub/query";
@@ -120,13 +120,6 @@ function RouteComponent() {
 								aria-label="LinkedIn"
 							>
 								<Linkedin className="h-5 w-5" />
-							</a>
-							<a
-								href="mailto:REMOVED"
-								className="rounded-full bg-black/80 p-2 text-white transition-colors hover:bg-black"
-								aria-label="Email"
-							>
-								<Mail className="h-5 w-5" />
 							</a>
 						</div>
 					</div>

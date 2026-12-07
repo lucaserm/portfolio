@@ -1,14 +1,9 @@
-import { MailIcon, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { GitHubIcon } from "@/assets/icons/github";
 import { LinkedInIcon } from "@/assets/icons/linkedin";
 import { info } from "@/core/info";
 
 export const contacts = [
-	{
-		icon: MailIcon,
-		label: "Email",
-		value: info.email,
-	},
 	{
 		icon: MapPin,
 		label: "Localização",

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useId } from "react";
 
 export default function Footer() {
@@ -20,12 +20,6 @@ export default function Footer() {
 					<div>
 						<h4 className="mb-4 font-semibold text-lg">Contact Info</h4>
 						<div className="space-y-3">
-							<div className="flex items-center gap-3">
-								<Mail className="h-4 w-4" />
-								<a href="mailto:REMOVED" className="transition-colors hover:text-muted-foreground">
-									REMOVED
-								</a>
-							</div>
 							<div className="flex items-center gap-3">
 								<MapPin className="h-4 w-4" />
 								<span>London, UK</span>

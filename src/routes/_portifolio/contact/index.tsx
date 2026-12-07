@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { info } from "@/core/info";
 
@@ -10,20 +10,13 @@ export const Route = createFileRoute("/_portifolio/contact/")({
 			{ title: "Lucas | Contact" },
 			{
 				name: "description",
-				content: "Get in touch with me through email, GitHub, or LinkedIn.",
+				content: "Get in touch with me through GitHub or LinkedIn.",
 			},
 		],
 	}),
 });
 
 const contactCards = [
-	{
-		title: "Email",
-		icon: Mail,
-		value: info.email,
-		href: `mailto:${info.email}`,
-		description: "Send me an email",
-	},
 	{
 		title: "GitHub",
 		icon: Github,
@@ -56,8 +49,8 @@ function RouteComponent() {
 							<a
 								key={contact.title}
 								href={contact.href}
-								target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
-								rel={contact.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+								target="_blank"
+								rel="noopener noreferrer"
 								className="group transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
 							>
 								<Card.Root className="h-full">
