@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { useId } from "react";
 
 export default function Footer() {
@@ -24,12 +24,6 @@ export default function Footer() {
 								<Mail className="h-4 w-4" />
 								<a href="mailto:REMOVED" className="transition-colors hover:text-muted-foreground">
 									REMOVED
-								</a>
-							</div>
-							<div className="flex items-center gap-3">
-								<Phone className="h-4 w-4" />
-								<a href="tel:REMOVED" className="transition-colors hover:text-muted-foreground">
-									+44 0748 0039759
 								</a>
 							</div>
 							<div className="flex items-center gap-3">

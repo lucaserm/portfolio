@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { info } from "@/core/info";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_portifolio/contact/")({
 			{ title: "Lucas | Contact" },
 			{
 				name: "description",
-				content: "Get in touch with me through email, phone, GitHub, or LinkedIn.",
+				content: "Get in touch with me through email, GitHub, or LinkedIn.",
 			},
 		],
 	}),
@@ -23,13 +23,6 @@ const contactCards = [
 		value: info.email,
 		href: `mailto:${info.email}`,
 		description: "Send me an email",
-	},
-	{
-		title: "Phone",
-		icon: Phone,
-		value: info.phone,
-		href: `tel:${info.phone.replace(/[^\d+]/g, "")}`,
-		description: "Call or message me",
 	},
 	{
 		title: "GitHub",
@@ -63,8 +56,8 @@ function RouteComponent() {
 							<a
 								key={contact.title}
 								href={contact.href}
-								target={contact.href.startsWith("mailto:") || contact.href.startsWith("tel:") ? undefined : "_blank"}
-								rel={contact.href.startsWith("mailto:") || contact.href.startsWith("tel:") ? undefined : "noopener noreferrer"}
+								target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
+								rel={contact.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
 								className="group transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
 							>
 								<Card.Root className="h-full">
